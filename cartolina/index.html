@@ -321,7 +321,7 @@ function fillBack(){
  const m=$('#msg');m.textContent='';P.forEach(t=>m.append(mk('p','',t)));
  $('#addr1').textContent=S.nome?'Per '+S.nome:'Per te';
 }
-function siteURL(){return 'https://elivia.eu/?utm_source=whatsapp&utm_medium=cartolina&utm_campaign=apertura-milano&utm_content='+S.d}
+function siteURL(){return 'https://elivia.eu/?utm_source=whatsapp&utm_medium=cartolina&utm_campaign=apertura-milano&utm_content='+S.d+'#lista'}
 function waURL(){
  const base=(/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0/.test(location.hostname))?location.origin+location.pathname:'https://elivia.eu';
  return 'https://wa.me/?text='+encodeURIComponent('Ho colorato la mia cartolina di ELIVIA, il nuovo spazio dedicato al benessere che apre a Milano a gennaio. Prova anche tu: '+base);
@@ -383,7 +383,7 @@ function render(){
   t=say(q,'Ci vediamo a gennaio.',0);
   t=say(lead,'ELIVIA Milano, Via Marcantonio Colonna\u00a010.',t);
   opts.classList.add('one');
-  const a=mk('a','opt wide');a.href=siteURL();a.target='_blank';a.rel='noopener';a.append(document.createTextNode('Vieni a conoscerci'),mk('small','','Si apre il sito elivia.eu'));
+  const a=mk('a','opt wide');a.href=siteURL();a.target='_blank';a.rel='noopener';a.append(document.createTextNode('Non sei ancora nella lista? Iscriviti'),mk('small','','Si apre il sito elivia.eu'));
   const w=mk('a','opt wide ghost');w.href=waURL();w.target='_blank';w.rel='noopener';w.append(document.createTextNode('Manda la cartolina a un amico'),mk('small','','Si apre WhatsApp'));
   opts.append(a,w);
   const r=mk('button','link','Ricomincia da capo');r.type='button';r.onclick=restart;extra.append(r);
